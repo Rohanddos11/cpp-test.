@@ -1,0 +1,22 @@
+name: C++ Standard Build Test
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Compile C++ Code
+      run: |
+        g++ main.cpp -o myprogram
+
+    - name: Run Program Test
+      run: |
+        ./myprogram
